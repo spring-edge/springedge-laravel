@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/spring-edge/springedge-laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-laravel/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-laravel)](https://github.com/spring-edge/springedge-laravel/releases/latest)
-[![Laravel 10 to 13](https://img.shields.io/badge/Laravel-10%20to%2013-FF2D20)](https://laravel.com)
+[![Laravel 12 and 13](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20)](https://laravel.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **SMS and WhatsApp messaging for Laravel**, through your [SpringEdge](https://www.springedge.com) account. Send DLT-approved SMS and WhatsApp templates as Laravel notifications, fall back to SMS when WhatsApp cannot deliver, and receive WhatsApp replies, delivery updates and SMS delivery reports as Laravel events.
@@ -22,7 +22,7 @@ Built on the official [SpringEdge PHP SDK](https://github.com/spring-edge/spring
 
 ## Install
 
-Laravel 10, 11, 12 or 13 on PHP 8.1 or newer.
+Laravel 12 or 13 on PHP 8.2 or newer (the Laravel versions that still get security fixes).
 
 ```bash
 composer require springedge/springedge-laravel
@@ -216,7 +216,7 @@ node mock-server/server.mjs 8787 &
 MOCK_URL=http://127.0.0.1:8787 vendor/bin/phpunit
 ```
 
-CI runs them on Laravel 10 (PHP 8.1), 11 (8.2), 12 (8.3) and 13 (8.4).
+CI runs them on Laravel 12 (PHP 8.2 and 8.4) and Laravel 13 (PHP 8.3, 8.4 and 8.5).
 
 ## Support
 

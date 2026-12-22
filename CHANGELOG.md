@@ -9,4 +9,4 @@ First release.
 - Notification channel `springedge-whatsapp` with `SpringEdgeWhatsAppMessage`: approved templates with body, header and button values, text within the 24-hour window, another number of the same account, and an SMS fallback that is used only when WhatsApp certainly did not send the message. Each send carries an idempotency key from the notification ID, so a retried queued notification is never sent or charged twice.
 - Optional webhook routes: signed WhatsApp messages and delivery updates (`WhatsAppMessageReceived`, `WhatsAppStatusUpdated`) and SMS delivery reports with an optional token (`SmsDeliveryReportReceived`).
 - `php artisan springedge:check`: checks the key, sender ID and WhatsApp IDs without sending anything.
-- Laravel 10, 11, 12 and 13 on PHP 8.1 to 8.4.
+- Laravel 12 and 13 on PHP 8.2 to 8.5.

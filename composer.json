@@ -1,0 +1,71 @@
+{
+    "name": "springedge/springedge-laravel",
+    "description": "SpringEdge SMS and WhatsApp messaging for Laravel: a facade, notification channels for DLT SMS and WhatsApp templates (with SMS fallback), signed WhatsApp webhooks and SMS delivery reports as Laravel events.",
+    "type": "library",
+    "keywords": [
+        "springedge",
+        "laravel",
+        "sms",
+        "whatsapp",
+        "whatsapp-business-api",
+        "notifications",
+        "notification-channel",
+        "dlt",
+        "india",
+        "otp"
+    ],
+    "homepage": "https://www.springedge.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Spring Edge",
+            "email": "contact@springedge.com"
+        }
+    ],
+    "support": {
+        "email": "contact@springedge.com",
+        "issues": "https://github.com/spring-edge/springedge-laravel/issues",
+        "source": "https://github.com/spring-edge/springedge-laravel"
+    },
+    "require": {
+        "php": "^8.1",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/notifications": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/routing": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "springedge/springedge-php": "^1.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SpringEdge\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SpringEdge\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SpringEdge\\Laravel\\SpringEdgeServiceProvider"
+            ],
+            "aliases": {
+                "SpringEdge": "SpringEdge\\Laravel\\Facades\\SpringEdge"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

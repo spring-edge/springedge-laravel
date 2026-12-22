@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Laravel ${{ matrix.laravel }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { laravel: '10', testbench: '8', php: '8.1' }
+          - { laravel: '11', testbench: '9', php: '8.2' }
+          - { laravel: '12', testbench: '10', php: '8.3' }
+          - { laravel: '13', testbench: '11', php: '8.4' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate composer.json
+        run: composer validate --strict
+      - name: Lint
+        run: find src config routes tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Install Laravel ${{ matrix.laravel }}
+        run: |
+          # springedge/springedge-php is installed from its GitHub repository until it is on Packagist
+          composer config repositories.springedge-php vcs https://github.com/spring-edge/springedge-php
+          composer require --dev "laravel/framework:^${{ matrix.laravel }}.0" "orchestra/testbench:^${{ matrix.testbench }}.0" --no-update --no-interaction
+          composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies
+      - name: Tests against the mock SpringEdge API (nothing real is sent)
+        run: |
+          node mock-server/server.mjs 8787 &
+          for i in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8787/v1/__mock/stats && break; sleep 0.5; done
+          MOCK_URL=http://127.0.0.1:8787 vendor/bin/phpunit --colors=never

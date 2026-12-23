@@ -28,9 +28,6 @@ Laravel 12 or 13 on PHP 8.2 or newer (the Laravel versions that still get securi
 composer require springedge/springedge-laravel
 ```
 
-> The SpringEdge PHP SDK is not on Packagist yet. Until it is, add its repository to your app's `composer.json` first:
-> `composer config repositories.springedge-php vcs https://github.com/spring-edge/springedge-php`
-
 Add your keys to `.env`:
 
 ```dotenv
@@ -210,7 +207,6 @@ In your own tests, `Notification::fake()` works as usual, and the `SPRINGEDGE_*_
 This package's tests run against a mock SpringEdge API (`mock-server/`, Node 18+), so nothing real is sent:
 
 ```bash
-composer config repositories.springedge-php vcs https://github.com/spring-edge/springedge-php   # until the SDK is on Packagist
 composer install
 node mock-server/server.mjs 8787 &
 MOCK_URL=http://127.0.0.1:8787 vendor/bin/phpunit
